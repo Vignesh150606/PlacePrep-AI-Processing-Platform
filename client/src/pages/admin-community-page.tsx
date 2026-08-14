@@ -119,7 +119,7 @@ export function AdminCommunityPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Community Moderation</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Community Moderation</h1>
         <p className="text-sm text-muted-foreground">
           Review reported posts and replies, pin or lock discussions, and manage posting access.
         </p>

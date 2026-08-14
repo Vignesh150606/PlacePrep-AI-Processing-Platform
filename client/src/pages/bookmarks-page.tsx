@@ -46,7 +46,7 @@ export function BookmarksPage() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">Bookmarks</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Bookmarks</h1>
           <p className="text-sm text-muted-foreground">
             {isLoading ? "Loading…" : `${visible.length} bookmarked question${visible.length === 1 ? "" : "s"}.`}
           </p>

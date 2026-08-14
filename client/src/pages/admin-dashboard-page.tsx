@@ -354,7 +354,7 @@ export function AdminDashboardPage() {
     <div className="flex flex-col gap-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">Admin Dashboard</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Admin Dashboard</h1>
           <p className="text-sm text-muted-foreground">
             Everything waiting on you, plus user &amp; role management.
           </p>

@@ -3,16 +3,6 @@ import { LayoutDashboard, BookOpenText, ClipboardList, Bookmark, Menu } from "lu
 import { cn } from "@/lib/utils";
 import { useMobileNavContext } from "@/hooks/use-mobile-nav-context";
 
-// NEW (Phase 14, Part 1 -- Mobile Experience & PWA). A persistent bottom
-// tab bar for the handful of destinations a student returns to constantly
-// (Dashboard, Question Bank, Quiz, Bookmarks), following the standard
-// mobile-app placement pattern instead of asking every visit to go
-// through the hamburger drawer. The drawer (`MobileNav`) still exists and
-// still holds the full nav tree -- Companies, Resources, Community,
-// Alumni, Calendar, Wrong Answers, Analytics, Notifications, the whole
-// Admin section, Settings -- deliberately NOT duplicated as tabs here,
-// since fitting all of it would defeat the point of a bottom bar. "More"
-// opens that same drawer via `MobileNavContext` rather than a second one.
 const TABS = [
   { label: "Home", href: "/", icon: LayoutDashboard },
   { label: "Questions", href: "/questions", icon: BookOpenText },
@@ -27,7 +17,7 @@ export function BottomTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-surface-raised/95 backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border-subtle bg-surface-raised/98 shadow-[0_-6px_20px_rgb(15_17_30_/_0.05)] backdrop-blur-sm lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {TABS.map((tab) => {
@@ -39,11 +29,12 @@ export function BottomTabBar() {
             to={tab.href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium transition-colors",
-              isActive ? "text-accent-600 dark:text-accent-400" : "text-muted-foreground",
+              "relative flex min-h-[3.5rem] flex-1 flex-col items-center justify-center gap-1 py-2 text-[10px] font-semibold transition-colors",
+              isActive ? "text-accent-600 dark:text-accent-400" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <Icon className="size-5" />
+            {isActive && <span className="absolute inset-x-5 top-0 h-0.5 rounded-full bg-accent-600 dark:bg-accent-400" aria-hidden="true" />}
+            <Icon className="size-[1.125rem]" />
             {tab.label}
           </Link>
         );
@@ -52,9 +43,9 @@ export function BottomTabBar() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open full navigation menu"
-        className="flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors"
+        className="flex min-h-[3.5rem] flex-1 flex-col items-center justify-center gap-1 py-2 text-[10px] font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
-        <Menu className="size-5" />
+        <Menu className="size-[1.125rem]" />
         More
       </button>
     </nav>

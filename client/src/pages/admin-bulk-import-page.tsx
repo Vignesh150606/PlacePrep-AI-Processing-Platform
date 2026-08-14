@@ -145,7 +145,7 @@ export function AdminBulkImportPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Smart Bulk Question Parser</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Smart Bulk Question Parser</h1>
         <p className="text-sm text-muted-foreground">
           Paste dozens or hundreds of questions at once. No AI involved -- pure parsing, run through the same
           validation and duplicate detection as everything else in the bank.

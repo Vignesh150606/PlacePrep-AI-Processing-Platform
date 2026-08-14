@@ -672,7 +672,7 @@ export function PlacementCalendarPage() {
     <div className="flex flex-col gap-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">Placement Calendar</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Placement Calendar</h1>
           <p className="text-sm text-muted-foreground">
             Company drives, OAs, and interview rounds — managed by admins, visible to everyone.
           </p>

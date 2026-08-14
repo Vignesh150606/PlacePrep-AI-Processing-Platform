@@ -27,12 +27,12 @@ function MySubmissions() {
         <CardTitle>My submissions</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
-        {isLoading && <Skeleton className="h-24 w-full" />}
+        {isLoading && <Skeleton className="h-24 w-full rounded-[0.75rem]" />}
         {!isLoading && submissions.length === 0 && (
           <EmptyState icon={Inbox} title="No submissions yet" description="Questions you submit show up here with their review status." />
         )}
         {submissions.map((q) => (
-          <div key={q.id} className="flex flex-col gap-1.5 rounded-lg border border-border p-3">
+          <div key={q.id} className="flex flex-col gap-1.5 rounded-[0.625rem] border border-border-subtle bg-surface/35 p-3.5">
             <p className="line-clamp-2 text-sm text-foreground">{q.text}</p>
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant={STATUS_VARIANT[q.status as keyof typeof STATUS_VARIANT] ?? "neutral"} className="capitalize">
@@ -63,13 +63,14 @@ export function SubmitQuestionPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Submit a Question</h1>
-        <p className="text-sm text-muted-foreground">
+      <header className="border-b border-border-subtle pb-6">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Contribute to the bank</p>
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Submit a Question</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
           Know a good placement question? Add it here -- an admin reviews every submission before it joins the
           Question Bank. You'll never publish directly.
         </p>
-      </div>
+      </header>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
         <Card>

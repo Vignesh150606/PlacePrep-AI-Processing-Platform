@@ -1,21 +1,16 @@
-@import "tailwindcss";
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * PlacePrep design tokens.
+ * PlacePrep design system.
  *
- * Direction: a precise, exam-room-calm dev-tool aesthetic (Linear / Raycast /
- * Vercel Dashboard register) rather than a generic SaaS palette. Dark is the
- * primary surface; light is a first-class second mode, not an afterthought.
- *
- * Accent is a single confident violet — distinct from the teal/blue default
- * most ed-tech tools reach for, and reads as "intelligence" without being a
- * cliché electric blue. Correct/incorrect states borrow directly from the
- * product's own domain (graded answers), not from generic alert colors.
+ * Direction: quiet signal — a focused, editorial interface for deliberate
+ * placement preparation. Surfaces stay calm and structured; violet is reserved
+ * for primary action and orientation, while answer-state colors are owned by
+ * the assessment domain.
  */
 @theme {
   --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
 
   --color-accent-50: #f4f1ff;
@@ -24,23 +19,26 @@
   --color-accent-500: #7c5cf0;
   --color-accent-600: #6e56cf;
   --color-accent-700: #5a45ab;
+  --color-accent-800: #49378f;
 
   --color-correct-500: #2dd4a7;
   --color-correct-600: #1bab85;
   --color-incorrect-500: #f0608a;
   --color-incorrect-600: #d6406d;
   --color-warning-500: #e8a23d;
+  --color-warning-600: #bd781f;
+  --color-info-500: #5fa8f5;
+
+  --shadow-soft: 0 1px 2px rgb(15 17 30 / 0.04), 0 8px 24px rgb(15 17 30 / 0.04);
+  --shadow-popover: 0 18px 48px rgb(15 17 30 / 0.14), 0 2px 8px rgb(15 17 30 / 0.08);
+  --radius-panel: 0.75rem;
+  --radius-control: 0.625rem;
+  --tracking-caps: 0.12em;
 
   --animate-fade-up: fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade-in: fade-in 0.3s ease-out both;
   --animate-slide-in-left: slide-in-left 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
-  /* NEW (Sprint 1A): mobile quiz palette bottom sheet — slides up from the
-     bottom edge, mirroring fade-up's easing but on the Y axis with a full
-     off-screen start so it reads as a sheet, not a fade. */
   --animate-slide-in-bottom: slide-in-bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-  /* NEW (Sprint 1A): command palette panel entrance on desktop (centered
-     modal) — a quick scale+fade rather than fade-up's vertical travel,
-     since the palette isn't anchored to an edge. */
   --animate-scale-in: scale-in 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @keyframes fade-up {
@@ -53,6 +51,7 @@
       transform: translateY(0);
     }
   }
+
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -61,9 +60,7 @@
       opacity: 1;
     }
   }
-  /* Drawer/panel entrance — used by MobileNav. Motion should match the
-     edge a panel opens from rather than reusing the generic fade-up
-     (which implies content rising into place, not a panel sliding in). */
+
   @keyframes slide-in-left {
     from {
       opacity: 0;
@@ -74,7 +71,7 @@
       transform: translateX(0);
     }
   }
-  /* NEW (Sprint 1A): mobile quiz palette bottom sheet entrance. */
+
   @keyframes slide-in-bottom {
     from {
       opacity: 0;
@@ -85,7 +82,7 @@
       transform: translateY(0);
     }
   }
-  /* NEW (Sprint 1A): command palette desktop panel entrance. */
+
   @keyframes scale-in {
     from {
       opacity: 0;
@@ -103,61 +100,94 @@
   --color-foreground: hsl(var(--foreground));
   --color-surface: hsl(var(--surface));
   --color-surface-raised: hsl(var(--surface-raised));
+  --color-surface-sunken: hsl(var(--surface-sunken));
   --color-border: hsl(var(--border));
   --color-border-subtle: hsl(var(--border-subtle));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-ring: hsl(var(--ring));
+  --color-brand: hsl(var(--brand));
+  --color-brand-foreground: hsl(var(--brand-foreground));
 }
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 8%;
-  --surface: 240 20% 98.5%;
+  --background: 240 20% 97.7%;
+  --foreground: 244 24% 11%;
+  --surface: 240 18% 94.8%;
   --surface-raised: 0 0% 100%;
-  --border: 240 12% 89%;
-  --border-subtle: 240 12% 93%;
-  --muted: 240 6% 46%;
-  --muted-foreground: 240 6% 40%;
+  --surface-sunken: 240 17% 92.8%;
+  --border: 240 12% 87%;
+  --border-subtle: 240 14% 92%;
+  --muted: 240 8% 55%;
+  --muted-foreground: 240 10% 41%;
   --ring: 255 75% 64%;
+  --brand: 250 60% 56%;
+  --brand-foreground: 0 0% 100%;
 }
 
 .dark {
-  --background: 240 14% 7%;
-  --foreground: 240 10% 94%;
-  --surface: 240 13% 10%;
-  --surface-raised: 240 12% 13%;
-  --border: 240 10% 19%;
-  --border-subtle: 240 10% 16%;
-  --muted: 240 6% 64%;
-  --muted-foreground: 240 6% 58%;
+  --background: 244 23% 7%;
+  --foreground: 240 22% 94%;
+  --surface: 245 21% 10%;
+  --surface-raised: 244 19% 13%;
+  --surface-sunken: 244 22% 5.5%;
+  --border: 242 14% 20%;
+  --border-subtle: 242 16% 16%;
+  --muted: 240 8% 64%;
+  --muted-foreground: 240 8% 56%;
   --ring: 255 80% 70%;
+  --brand: 254 78% 70%;
+  --brand-foreground: 244 23% 7%;
 }
 
 @layer base {
   * {
     border-color: hsl(var(--border));
   }
+
   html {
     color-scheme: light;
+    text-rendering: optimizeLegibility;
   }
+
   html.dark {
     color-scheme: dark;
   }
+
   body {
+    min-width: 320px;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
   }
+
   ::selection {
     background-color: var(--color-accent-200);
+    color: hsl(var(--foreground));
   }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
@@ -173,11 +203,6 @@
   }
 }
 
-/* NEW (Phase 16): manual "reduced motion" from Settings > Appearance, for
-   people who want animations off regardless of their OS-level preference
-   (the media query above only fires when the OS already has it set).
-   Same effect, just triggered by a class the accessibility provider
-   toggles instead of a media query. */
 .reduce-motion *,
 .reduce-motion *::before,
 .reduce-motion *::after {
@@ -186,12 +211,10 @@
   transition-duration: 0.001ms !important;
 }
 
-/* NEW (Phase 16): Settings > Appearance font size. Scales the rem root so
-   every existing Tailwind text-* utility (all rem-based) scales with it,
-   instead of a second parallel sizing system. */
 html[data-font-size="sm"] {
-  font-size: 93.75%; /* 15px base */
+  font-size: 93.75%;
 }
+
 html[data-font-size="lg"] {
-  font-size: 112.5%; /* 18px base */
+  font-size: 112.5%;
 }

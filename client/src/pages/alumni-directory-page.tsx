@@ -88,7 +88,7 @@ export function AlumniDirectoryPage() {
     <div className="flex flex-col gap-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">Alumni Network</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Alumni Network</h1>
           <p className="text-sm text-muted-foreground">
             A structured knowledge network connecting students with verified alumni -- not a social feed, just
             real profiles, real advice, and real contributions.

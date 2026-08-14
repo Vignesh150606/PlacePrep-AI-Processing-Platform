@@ -33,8 +33,8 @@ interface QuizRunnerProps {
 }
 
 function paletteClasses(state: PerQuestionState | undefined, isCurrent: boolean) {
-  if (isCurrent) return "border-accent-600 ring-2 ring-accent-600/40 text-foreground";
-  if (!state || !state.visited) return "border-border text-muted-foreground hover:bg-surface";
+  if (isCurrent) return "border-accent-600 bg-accent-600/[0.04] ring-2 ring-accent-600/25 text-foreground";
+  if (!state || !state.visited) return "border-border-subtle text-muted-foreground hover:bg-surface";
   if (state.markedForReview && state.selectedOptionId) return "border-accent-400 bg-accent-400/15 text-accent-700 dark:text-accent-400";
   if (state.markedForReview) return "border-warning-500 bg-warning-500/10 text-warning-500";
   if (state.selectedOptionId) return "border-correct-500/50 bg-correct-500/10 text-correct-700 dark:text-correct-500";
@@ -76,7 +76,7 @@ function QuestionPaletteContent({
             onClick={() => onGoTo(i)}
             aria-label={`Go to question ${i + 1}`}
             className={cn(
-              "flex size-8 items-center justify-center rounded-md border text-xs font-medium transition-colors",
+              "flex size-8 items-center justify-center rounded-[0.5rem] border text-xs font-semibold transition-colors",
               paletteClasses(states[q.id], i === currentIndex),
             )}
           >
@@ -280,11 +280,12 @@ export function QuizRunner({ questions, timeLimitMinutes, startedAt, onComplete 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_240px]">
       <Card>
-        <CardContent className="flex flex-col gap-5 p-6">
+        <CardContent className="flex flex-col gap-6 p-5 sm:p-7">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Question {currentIndex + 1} of {questions.length}
-            </p>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Question {currentIndex + 1} of {questions.length}</p>
+              <p className="mt-1 text-xs text-muted-foreground">Choose the best answer, or skip and return later.</p>
+            </div>
             {remainingSeconds !== null && (
               <span
                 className={cn(
@@ -302,12 +303,12 @@ export function QuizRunner({ questions, timeLimitMinutes, startedAt, onComplete 
 
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface">
             <div
-              className="h-full bg-accent-600 transition-all"
+              className="h-full bg-accent-600 transition-[width] duration-300 dark:bg-accent-400"
               style={{ width: `${((currentIndex + 1) / questions.length) * 100}%` }}
             />
           </div>
 
-          <p className="text-base font-medium leading-relaxed text-foreground">{question.text}</p>
+          <p className="max-w-3xl text-[1.0625rem] font-medium leading-8 tracking-[-0.01em] text-foreground">{question.text}</p>
 
           <div role="radiogroup" aria-label="Answer options" className="flex flex-col gap-2">
             {question.options.map((option) => (
@@ -318,7 +319,7 @@ export function QuizRunner({ questions, timeLimitMinutes, startedAt, onComplete 
                 aria-checked={currentState?.selectedOptionId === option.id}
                 onClick={() => selectOption(option.id)}
                 className={cn(
-                  "flex items-center gap-2 rounded-lg border px-4 py-2.5 text-left text-sm transition-colors",
+                  "flex min-h-12 items-start gap-3 rounded-[0.625rem] border px-4 py-3 text-left text-sm leading-6 transition-[border-color,background-color,box-shadow]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   currentState?.selectedOptionId === option.id
                     ? "border-accent-600 bg-accent-600/10 text-foreground"
@@ -376,7 +377,7 @@ export function QuizRunner({ questions, timeLimitMinutes, startedAt, onComplete 
           card — reachable only by scrolling past it. Now desktop-only; the
           mobile/tablet equivalent is the floating trigger + bottom sheet
           below. */}
-      <Card className="hidden h-fit lg:block">
+      <Card className="hidden h-fit lg:block lg:sticky lg:top-5">
         <CardContent className="flex flex-col gap-3 p-4">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Question palette</p>
           <div
@@ -409,7 +410,7 @@ export function QuizRunner({ questions, timeLimitMinutes, startedAt, onComplete 
         type="button"
         onClick={() => setPaletteSheetOpen(true)}
         aria-label={`Open question palette. ${answeredCount} of ${questions.length} answered.`}
-        className="fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-full border border-border bg-surface-raised px-4 py-2.5 text-xs font-semibold text-foreground shadow-lg transition-colors hover:bg-surface lg:hidden"
+        className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2 rounded-full border border-border bg-surface-raised px-4 py-2.5 text-xs font-semibold text-foreground shadow-popover transition-colors hover:bg-surface lg:hidden"
       >
         <LayoutGrid className="size-4" />
         {currentIndex + 1}/{questions.length}

@@ -249,7 +249,7 @@ export function AdminAuditLogPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Audit Log</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Audit Log</h1>
         <p className="text-sm text-muted-foreground">Every moderation action and role change, in order.</p>
       </div>
 

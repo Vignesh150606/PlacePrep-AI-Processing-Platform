@@ -3,13 +3,13 @@ import {
   createRoute,
   createRouter,
   redirect,
-  Navigate,
 } from "@tanstack/react-router";
 import * as React from "react";
 import { z } from "zod";
 import type { AuthContextValue } from "@/providers/auth-context";
 import { AppLayout } from "@/components/layout/app-layout";
 import { LoginPage } from "@/pages/login-page";
+import { NotFoundPage } from "@/pages/not-found-page";
 import { DashboardPage } from "@/pages/dashboard-page";
 
 // NEW (Phase 14, Part 1 -- Performance): route-based code splitting. Every
@@ -365,7 +365,7 @@ const settingsRoute = createRoute({
 const notFoundRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: "*",
-  component: () => <Navigate to="/" />,
+  component: NotFoundPage,
 });
 
 const routeTree = rootRoute.addChildren([

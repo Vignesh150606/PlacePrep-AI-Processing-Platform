@@ -1,4 +1,3 @@
-import { SearchBar } from "@/components/ui/search-bar";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -9,6 +8,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { SearchBar } from "@/components/ui/search-bar";
 import { ArrowUpDown, SlidersHorizontal } from "lucide-react";
 import type { DifficultyLevel } from "@placeprep/shared";
 import type { QuestionSortBy } from "@/hooks/use-question-filters";
@@ -61,102 +62,119 @@ export function QuestionFilters({
     selectedDifficulties.length + selectedSubjects.length + selectedTopics.length + (sourcePdfId ? 1 : 0);
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <SearchBar
-        value={search}
-        onChange={(e) => onSearchChange(e.target.value)}
-        placeholder="Search questions by keyword or topic..."
-        containerClassName="flex-1"
-      />
+    <div className="flex flex-col gap-3 rounded-[0.75rem] border border-border-subtle bg-surface/55 p-3 sm:p-3.5">
+      <div className="flex flex-col gap-2.5 md:flex-row md:items-center">
+        <SearchBar
+          value={search}
+          onChange={(e) => onSearchChange(e.target.value)}
+          placeholder="Search by question, topic, or keyword..."
+          containerClassName="min-w-0 flex-1"
+        />
 
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="secondary" size="md">
-            <ArrowUpDown className="size-4" />
-            {SORT_LABEL[sortBy]}
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
-          {(Object.keys(SORT_LABEL) as QuestionSortBy[]).map((option) => (
-            <DropdownMenuItem key={option} onClick={() => onSortChange(option)}>
-              {SORT_LABEL[option]}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="secondary" size="md">
-            <SlidersHorizontal className="size-4" />
-            Filters
-            {activeFilterCount > 0 && (
-              <span className="ml-0.5 flex size-4 items-center justify-center rounded-full bg-accent-600 text-[10px] font-semibold text-white">
-                {activeFilterCount}
-              </span>
-            )}
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-64">
-          <DropdownMenuLabel>Difficulty</DropdownMenuLabel>
-          {DIFFICULTIES.map((difficulty) => (
-            <DropdownMenuCheckboxItem
-              key={difficulty}
-              checked={selectedDifficulties.includes(difficulty)}
-              onSelect={(e) => e.preventDefault()}
-              onCheckedChange={() => onToggleDifficulty(difficulty)}
-              className="capitalize"
-            >
-              {difficulty}
-            </DropdownMenuCheckboxItem>
-          ))}
-          <DropdownMenuSeparator />
-          <DropdownMenuLabel>Subject</DropdownMenuLabel>
-          {availableSubjects.map((subject) => (
-            <DropdownMenuCheckboxItem
-              key={subject}
-              checked={selectedSubjects.includes(subject)}
-              onSelect={(e) => e.preventDefault()}
-              onCheckedChange={() => onToggleSubject(subject)}
-            >
-              {subject}
-            </DropdownMenuCheckboxItem>
-          ))}
-          {availableTopics.length > 0 && (
-            <>
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="secondary" size="md" className="w-full sm:w-auto">
+                <ArrowUpDown className="size-4" />
+                <span className="hidden sm:inline">{SORT_LABEL[sortBy]}</span>
+                <span className="sm:hidden">Sort</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel>Sort questions</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>Topic</DropdownMenuLabel>
-              {availableTopics.map((topic) => (
+              {(Object.keys(SORT_LABEL) as QuestionSortBy[]).map((option) => (
+                <DropdownMenuItem key={option} onClick={() => onSortChange(option)}>
+                  {SORT_LABEL[option]}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="secondary" size="md" className="w-full sm:w-auto">
+                <SlidersHorizontal className="size-4" />
+                Filters
+                {activeFilterCount > 0 && (
+                  <span className="ml-0.5 flex size-4 items-center justify-center rounded-full bg-accent-600 text-[10px] font-semibold text-white">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="max-h-[min(32rem,calc(100vh-8rem))] w-72 overflow-y-auto">
+              <DropdownMenuLabel>Difficulty</DropdownMenuLabel>
+              {DIFFICULTIES.map((difficulty) => (
                 <DropdownMenuCheckboxItem
-                  key={topic}
-                  checked={selectedTopics.includes(topic)}
+                  key={difficulty}
+                  checked={selectedDifficulties.includes(difficulty)}
                   onSelect={(e) => e.preventDefault()}
-                  onCheckedChange={() => onToggleTopic(topic)}
+                  onCheckedChange={() => onToggleDifficulty(difficulty)}
+                  className="capitalize"
                 >
-                  {topic}
+                  {difficulty}
                 </DropdownMenuCheckboxItem>
               ))}
-            </>
-          )}
-          {sourcePdfOptions.length > 0 && (
-            <>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>Source PDF</DropdownMenuLabel>
-              {sourcePdfOptions.map((opt) => (
+              <DropdownMenuLabel>Subject</DropdownMenuLabel>
+              {availableSubjects.length > 0 ? availableSubjects.map((subject) => (
                 <DropdownMenuCheckboxItem
-                  key={opt.id}
-                  checked={sourcePdfId === opt.id}
+                  key={subject}
+                  checked={selectedSubjects.includes(subject)}
                   onSelect={(e) => e.preventDefault()}
-                  onCheckedChange={() => onSourcePdfChange(sourcePdfId === opt.id ? null : opt.id)}
-                  className="max-w-56 truncate"
+                  onCheckedChange={() => onToggleSubject(subject)}
                 >
-                  {opt.label}
+                  {subject}
                 </DropdownMenuCheckboxItem>
-              ))}
-            </>
-          )}
-        </DropdownMenuContent>
-      </DropdownMenu>
+              )) : <p className="px-2 py-1 text-xs text-muted-foreground">No subjects available.</p>}
+              {availableTopics.length > 0 && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuLabel>Topic</DropdownMenuLabel>
+                  {availableTopics.map((topic) => (
+                    <DropdownMenuCheckboxItem
+                      key={topic}
+                      checked={selectedTopics.includes(topic)}
+                      onSelect={(e) => e.preventDefault()}
+                      onCheckedChange={() => onToggleTopic(topic)}
+                    >
+                      {topic}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+                </>
+              )}
+              {sourcePdfOptions.length > 0 && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuLabel>Source PDF</DropdownMenuLabel>
+                  {sourcePdfOptions.map((opt) => (
+                    <DropdownMenuCheckboxItem
+                      key={opt.id}
+                      checked={sourcePdfId === opt.id}
+                      onSelect={(e) => e.preventDefault()}
+                      onCheckedChange={() => onSourcePdfChange(sourcePdfId === opt.id ? null : opt.id)}
+                      className="max-w-64 truncate"
+                    >
+                      {opt.label}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+
+      {activeFilterCount > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-border-subtle pt-2.5">
+          <span className="mr-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Active filters</span>
+          {selectedDifficulties.map((difficulty) => <Badge key={difficulty} variant="neutral" className="capitalize">{difficulty}</Badge>)}
+          {selectedSubjects.map((subject) => <Badge key={subject} variant="neutral">{subject}</Badge>)}
+          {selectedTopics.map((topic) => <Badge key={topic} variant="accent">{topic}</Badge>)}
+          {sourcePdfId && <Badge variant="accent">Source PDF</Badge>}
+        </div>
+      )}
     </div>
   );
 }

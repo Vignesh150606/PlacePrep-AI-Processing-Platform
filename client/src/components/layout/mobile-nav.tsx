@@ -10,20 +10,9 @@ import { useDialogA11y } from "@/hooks/use-dialog-a11y";
 import { useMobileNavContext } from "@/hooks/use-mobile-nav-context";
 
 export function MobileNav() {
-  // MODIFIED (Phase 14, Part 1): open state lifted into MobileNavProvider
-  // so BottomTabBar's "More" tab can open this same drawer -- see that
-  // provider's header comment. Behavior for this component is unchanged.
   const { open, setOpen } = useMobileNavContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdmin = useIsAdmin();
-  // FIX (accessibility, UI audit; retrofitted onto the shared contract in
-  // Sprint 1A): this drawer was a hand-rolled overlay with none of the
-  // behavior a modal needs — no `role="dialog"`, no Escape-to-close, no
-  // focus moved into the panel on open or restored to the trigger on
-  // close, and the page behind it stayed scrollable. Originally fixed
-  // in-line here; now shares one implementation with the mobile quiz
-  // palette sheet via `useDialogA11y` (see that hook's header comment)
-  // instead of duplicating the same focus-trap logic in both places.
   const { containerRef: panelRef } = useDialogA11y({ open, onClose: () => setOpen(false) });
 
   React.useEffect(() => {
@@ -50,7 +39,7 @@ export function MobileNav() {
       {open && (
         <div className="fixed inset-0 z-50 flex">
           <div
-            className="fixed inset-0 bg-black/50 animate-fade-in"
+            className="fixed inset-0 bg-slate-950/55 animate-fade-in"
             onClick={() => setOpen(false)}
             aria-hidden="true"
           />
@@ -60,12 +49,15 @@ export function MobileNav() {
             aria-modal="true"
             aria-label="Navigation menu"
             tabIndex={-1}
-            className="relative flex h-full w-72 flex-col bg-surface-raised shadow-xl animate-slide-in-left focus-visible:outline-none"
+            className="relative flex h-full w-[min(19rem,calc(100vw-2rem))] flex-col border-r border-border-subtle bg-surface-raised shadow-popover animate-slide-in-left focus-visible:outline-none"
           >
-            <div className="flex h-14 items-center justify-between border-b border-border px-4">
-              <div className="flex items-center gap-2">
-                <Logo />
-                <span className="text-sm font-semibold text-foreground">PlacePrep</span>
+            <div className="flex h-[4.25rem] items-center justify-between border-b border-border-subtle px-5">
+              <div className="flex items-center gap-3">
+                <Logo className="size-8" />
+                <div>
+                  <p className="text-[0.9375rem] font-semibold tracking-[-0.02em] text-foreground">PlacePrep</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Your prep space</p>
+                </div>
               </div>
               <Button
                 variant="ghost"
@@ -76,10 +68,10 @@ export function MobileNav() {
                 <X className="size-5" />
               </Button>
             </div>
-            <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile navigation">
+            <nav className="flex-1 overflow-y-auto px-3 py-5" aria-label="Mobile navigation">
               {visibleSections.map((section) => (
-                <div key={section.label} className="mb-5">
-                  <p className="mb-1.5 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                <div key={section.label} className="mb-6 last:mb-0">
+                  <p className="mb-2 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground/80">
                     {section.label}
                   </p>
                   <ul className="flex flex-col gap-0.5">
@@ -93,13 +85,14 @@ export function MobileNav() {
                             to={item.href}
                             aria-current={isActive ? "page" : undefined}
                             className={cn(
-                              "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                              "relative flex items-center gap-3 rounded-[0.625rem] px-2.5 py-2.5 text-sm font-medium transition-colors",
                               isActive
-                                ? "bg-accent-600/10 text-accent-700 dark:text-accent-400"
+                                ? "bg-accent-600/10 text-accent-700 dark:bg-accent-400/10 dark:text-accent-400"
                                 : "text-muted-foreground hover:bg-surface hover:text-foreground",
                             )}
                           >
-                            <Icon className="size-4" />
+                            {isActive && <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-accent-600 dark:bg-accent-400" aria-hidden="true" />}
+                            <Icon className={cn("size-4 shrink-0", isActive ? "text-accent-600 dark:text-accent-400" : "text-muted-foreground/80")} />
                             {item.label}
                           </Link>
                         </li>

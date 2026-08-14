@@ -74,7 +74,7 @@ export function ResourceLibraryPage() {
     <div className="flex flex-col gap-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">Resource Library</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Resource Library</h1>
           <p className="text-sm text-muted-foreground">
             Cheat sheets, formula sheets, roadmaps, previous papers, videos, and more — reviewed by admins
             before publishing.

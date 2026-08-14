@@ -1,4 +1,4 @@
-import { LogOut, Settings, User as UserIcon } from "lucide-react";
+import { LogOut, User as UserIcon } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
@@ -56,13 +56,7 @@ export function ProfileMenu() {
         <DropdownMenuItem asChild>
           <Link to="/settings">
             <UserIcon className="size-4" />
-            Profile
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/settings">
-            <Settings className="size-4" />
-            Settings
+            Profile & settings
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />

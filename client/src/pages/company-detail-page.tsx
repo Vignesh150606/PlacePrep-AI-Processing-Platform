@@ -257,8 +257,8 @@ export function CompanyDetailPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col gap-6">
-        <Skeleton className="h-32 w-full rounded-xl" />
-        <Skeleton className="h-64 w-full rounded-xl" />
+        <Skeleton className="h-40 w-full rounded-[0.75rem]" />
+        <Skeleton className="h-64 w-full rounded-[0.75rem]" />
       </div>
     );
   }
@@ -351,15 +351,16 @@ export function CompanyDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card>
-        <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between">
+      <Card className="overflow-hidden">
+        <CardContent className="flex flex-col gap-5 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
           <div className="flex gap-4">
             <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-surface text-muted-foreground">
               <Building2 className="size-7" />
             </div>
             <div>
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Company preparation hub</p>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-semibold tracking-tight text-foreground">{company.name}</h1>
+                <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">{company.name}</h1>
                 <Badge variant={TIER_VARIANT[company.tier] ?? "neutral"}>
                   {TIER_LABEL[company.tier] ?? company.tier}
                 </Badge>
@@ -403,7 +404,7 @@ export function CompanyDetailPage() {
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{company.description}</p>
       )}
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Questions" value={questions.length} icon={FileStack} />
         <StatCard label="Interview experiences" value={approvedExperiences.length} icon={MessageSquare} />
         <StatCard
@@ -455,7 +456,7 @@ export function CompanyDetailPage() {
       </div>
 
       <Tabs defaultValue="questions">
-        <TabsList>
+        <TabsList className="w-full justify-start overflow-x-auto">
           <TabsTrigger value="questions">Questions ({questions.length})</TabsTrigger>
           <TabsTrigger value="experiences">Experiences ({approvedExperiences.length})</TabsTrigger>
           <TabsTrigger value="topics">Topics ({topicCounts.length})</TabsTrigger>

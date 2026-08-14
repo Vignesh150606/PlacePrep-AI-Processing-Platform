@@ -34,10 +34,11 @@ export function NotificationsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">Notifications</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Your updates</p>
+          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Notifications</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {isLoading
               ? "Loading…"
               : unreadCount > 0
@@ -51,12 +52,12 @@ export function NotificationsPage() {
             Mark all read
           </Button>
         )}
-      </div>
+      </header>
 
       {isLoading ? (
         <div className="flex flex-col gap-2">
           {[...Array(5)].map((_, i) => (
-            <Skeleton key={i} className="h-16 w-full rounded-xl" />
+            <Skeleton key={i} className="h-16 w-full rounded-[0.75rem]" />
           ))}
         </div>
       ) : isError ? (
@@ -88,7 +89,7 @@ export function NotificationsPage() {
                 className={cn(
                   "flex cursor-pointer flex-col gap-1 px-4 py-3.5 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                   index > 0 && "border-t border-border-subtle",
-                  !notification.isRead && "bg-accent-600/5",
+                  !notification.isRead && "border-l-2 border-l-accent-600 bg-accent-600/[0.06] dark:border-l-accent-400 dark:bg-accent-400/[0.06]",
                 )}
               >
                 <div className="flex items-center justify-between gap-2">

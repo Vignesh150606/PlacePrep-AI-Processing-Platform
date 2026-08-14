@@ -1,5 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { Bookmark, BookOpenText, ClipboardList, FileStack, Upload, XCircle } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpenText,
+  Bookmark,
+  CalendarDays,
+  ClipboardList,
+  FileStack,
+  Plus,
+  Target,
+  Upload,
+  XCircle,
+} from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { Button } from "@/components/ui/button";
 import { PracticeTrendChart } from "@/components/dashboard/practice-trend-chart";
@@ -15,23 +26,6 @@ import { useBookmarksList } from "@/hooks/use-bookmarks";
 import { useQuizAttempts } from "@/hooks/use-quiz-attempts";
 import { useWrongAnswers } from "@/hooks/use-wrong-answers";
 
-/**
- * Phase 18 -- Home Page redesign, Part 1 of the UX brief this pass
- * addresses. Reordered around "what should I do next" rather than "here's
- * everything at once": Continue Practice + Daily Challenge (the latter had
- * a real backend since Phase 6 with zero frontend -- see
- * `daily-challenge-card.tsx`) now lead, immediately below the greeting.
- * Stats and the trend chart follow as supporting context, not the opener.
- *
- * One thing this pass deliberately did NOT do: treat "Upload a PDF" as
- * something that was dominating the page before this change. It was
- * already a single small header button, not a hero section -- see this
- * phase's design-review note in `PROJECT_STATE.md` for the fuller
- * critique. What *did* move: the button is no longer the first
- * call-to-action a user's eye lands on (it now sits beside Recent PDFs,
- * where the "advanced feature, not the headline" framing the brief asked
- * for actually reads as true rather than performed).
- */
 export function DashboardPage() {
   const { user } = useAuth();
   const firstName = user?.fullName.split(" ")[0] ?? "there";
@@ -48,75 +42,137 @@ export function DashboardPage() {
   const wrongAnswerCount = (wrongAnswerData?.items ?? []).filter((w) => !w.resolved).length;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Welcome back, {firstName}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Here's where your placement prep stands today.
-        </p>
-      </div>
+    <div className="flex flex-col gap-8">
+      <header className="flex flex-col gap-5 border-b border-border-subtle pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-2xl">
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-accent-600 dark:text-accent-400">
+            Placement preparation · Overview
+          </p>
+          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground sm:text-3xl">
+            Good to see you, {firstName}.
+          </h1>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+            Keep your preparation moving with a focused next step and a clear view of the work you have already put in.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <Button asChild variant="secondary" size="sm">
+            <Link to="/pdfs">
+              <Plus className="size-4" />
+              Add material
+            </Link>
+          </Button>
+          <Button asChild size="sm">
+            <Link to="/quiz">
+              Start a quiz
+              <ArrowUpRight className="size-4" />
+            </Link>
+          </Button>
+        </div>
+      </header>
 
-      {/* Recommended actions -- what to do next, front and center. */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ContinuePracticeCard />
-        <DailyChallengeCard />
-      </div>
+      <section aria-labelledby="next-steps-heading" className="flex flex-col gap-4">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Recommended</p>
+            <h2 id="next-steps-heading" className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">
+              Your next best steps
+            </h2>
+          </div>
+          <Link to="/questions" className="hidden items-center gap-1 text-xs font-medium text-accent-600 hover:text-accent-700 sm:flex dark:text-accent-400 dark:hover:text-accent-300">
+            Browse question bank
+            <ArrowUpRight className="size-3.5" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <ContinuePracticeCard />
+          <DailyChallengeCard />
+        </div>
+      </section>
 
       {wrongAnswerCount > 0 && (
         <Link
           to="/wrong-answers"
-          className="flex items-center justify-between gap-3 rounded-xl border border-incorrect-500/30 bg-incorrect-500/5 px-4 py-3 text-sm transition-colors hover:bg-incorrect-500/10"
+          className="group flex items-center justify-between gap-4 rounded-[0.75rem] border border-incorrect-500/25 bg-incorrect-500/[0.045] px-4 py-3.5 text-sm transition-colors hover:border-incorrect-500/40 hover:bg-incorrect-500/[0.08] sm:px-5"
         >
-          <span className="flex items-center gap-2 text-incorrect-600 dark:text-incorrect-500">
-            <XCircle className="size-4" />
-            {wrongAnswerCount} question{wrongAnswerCount === 1 ? "" : "s"} to review in your Wrong Answer Notebook
+          <span className="flex items-center gap-2.5 text-incorrect-600 dark:text-incorrect-500">
+            <XCircle className="size-4 shrink-0" />
+            <span>
+              <span className="font-semibold">{wrongAnswerCount} question{wrongAnswerCount === 1 ? "" : "s"}</span>{" "}
+              waiting in your Wrong Answer Notebook
+            </span>
           </span>
-          <span className="font-medium text-incorrect-600 dark:text-incorrect-500">Review now →</span>
+          <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-incorrect-600 group-hover:gap-1.5 dark:text-incorrect-500">
+            Review
+            <ArrowUpRight className="size-3.5" />
+          </span>
         </Link>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="PDFs uploaded" value={pdfCount} icon={FileStack} isLoading={pdfsLoading} />
-        <StatCard
-          label="Questions in bank"
-          value={questionCount}
-          icon={BookOpenText}
-          isLoading={questionsLoading}
-        />
-        <StatCard
-          label="Quizzes completed"
-          value={quizzesCompleted}
-          icon={ClipboardList}
-          isLoading={attemptsLoading}
-        />
-        <StatCard
-          label="Bookmarked questions"
-          value={bookmarkedCount}
-          icon={Bookmark}
-          isLoading={bookmarksLoading}
-        />
-      </div>
-
-      <PracticeTrendChart />
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <UpcomingCompaniesCard />
-        <div className="flex flex-col gap-3">
-          <RecentPdfsCard />
-          {/* Upload lives here now, not the page header -- an advanced,
-              secondary action next to the list it populates, per the
-              brief's own framing (see this file's docstring above). */}
-          <Button asChild variant="secondary" size="sm" className="w-full">
-            <Link to="/pdfs">
-              <Upload className="size-4" />
-              Upload a PDF
-            </Link>
-          </Button>
+      <section aria-labelledby="overview-heading" className="flex flex-col gap-4">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">At a glance</p>
+            <h2 id="overview-heading" className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">
+              Preparation overview
+            </h2>
+          </div>
+          <div className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex">
+            <Target className="size-3.5" />
+            Live from your activity
+          </div>
         </div>
-        <RecentActivityCard />
-      </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard label="PDFs uploaded" value={pdfCount} icon={FileStack} isLoading={pdfsLoading} />
+          <StatCard label="Questions in bank" value={questionCount} icon={BookOpenText} isLoading={questionsLoading} />
+          <StatCard label="Quizzes completed" value={quizzesCompleted} icon={ClipboardList} isLoading={attemptsLoading} />
+          <StatCard label="Bookmarked questions" value={bookmarkedCount} icon={Bookmark} isLoading={bookmarksLoading} />
+        </div>
+      </section>
+
+      <section aria-labelledby="progress-heading" className="flex flex-col gap-4">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Momentum</p>
+            <h2 id="progress-heading" className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">
+              Practice over time
+            </h2>
+          </div>
+          <Link to="/analytics" className="hidden items-center gap-1 text-xs font-medium text-accent-600 hover:text-accent-700 sm:flex dark:text-accent-400 dark:hover:text-accent-300">
+            View analytics
+            <ArrowUpRight className="size-3.5" />
+          </Link>
+        </div>
+        <PracticeTrendChart />
+      </section>
+
+      <section aria-labelledby="activity-heading" className="flex flex-col gap-4">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Keep moving</p>
+            <h2 id="activity-heading" className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">
+              Your preparation workspace
+            </h2>
+          </div>
+          <Link to="/calendar" className="hidden items-center gap-1 text-xs font-medium text-accent-600 hover:text-accent-700 sm:flex dark:text-accent-400 dark:hover:text-accent-300">
+            <CalendarDays className="size-3.5" />
+            Open calendar
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <UpcomingCompaniesCard />
+          <div className="flex flex-col gap-3">
+            <RecentPdfsCard />
+            <Button asChild variant="secondary" size="sm" className="w-full">
+              <Link to="/pdfs">
+                <Upload className="size-4" />
+                Upload a PDF
+              </Link>
+            </Button>
+          </div>
+          <RecentActivityCard />
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,4 +1,5 @@
-import { BookOpenText, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { BookOpenText, ChevronLeft, ChevronRight, FileUp } from "lucide-react";
 import { useQuestions } from "@/hooks/use-questions";
 import { useCompanies } from "@/hooks/use-companies";
 import { usePdfs } from "@/hooks/use-pdfs";
@@ -48,28 +49,41 @@ export function QuestionBankPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Question Bank</h1>
-        <p className="text-sm text-muted-foreground">
-          {isLoading
-            ? "Loading…"
-            : `${questions.length} question${questions.length === 1 ? "" : "s"} extracted from placement PDFs.`}
-        </p>
-      </div>
+      <header className="flex flex-col gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Study library</p>
+          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Question Bank</h1>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+            Find the exact questions you need to strengthen before your next placement round.
+          </p>
+        </div>
+        <Button asChild variant="secondary" size="sm">
+          <Link to="/pdfs">
+            <FileUp className="size-4" />
+            Import questions
+          </Link>
+        </Button>
+      </header>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {[...Array(4)].map((_, i) => (
-            <Skeleton key={i} className="h-48 w-full rounded-xl" />
-          ))}
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-20 w-full rounded-[0.75rem]" />
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+            {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-56 w-full rounded-[0.75rem]" />)}
+          </div>
         </div>
       ) : isError ? (
-        <ErrorState description="We couldn't load the question bank." onRetry={() => refetch()} />
+        <ErrorState title="Question bank unavailable" description="We couldn't load your questions. Check your connection and try again." onRetry={() => refetch()} />
       ) : questions.length === 0 ? (
         <EmptyState
           icon={BookOpenText}
-          title="No questions yet"
-          description="Upload a placement PDF in the PDF Library — extracted questions will show up here automatically once processing finishes."
+          title="Your question bank is empty"
+          description="Upload a placement PDF in the PDF Library. Once processing finishes, extracted questions will appear here for practice."
+          action={
+            <Button asChild size="sm">
+              <Link to="/pdfs"><FileUp className="size-4" /> Upload a PDF</Link>
+            </Button>
+          }
         />
       ) : (
         <>
@@ -95,11 +109,18 @@ export function QuestionBankPage() {
             <EmptyState
               icon={BookOpenText}
               title="No questions match your filters"
-              description="Try a different search term or clear a filter."
+              description="Try a different search term or remove one of the active filters to broaden your results."
             />
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-semibold text-foreground">{filtered.length}</span> matching question{filtered.length === 1 ? "" : "s"}
+                </p>
+                <p className="hidden text-xs text-muted-foreground sm:block">Page {page} of {totalPages}</p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                 {paginated.map((question) => (
                   <QuestionCard
                     key={question.id}
@@ -113,29 +134,15 @@ export function QuestionBankPage() {
               </div>
 
               {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-3">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    disabled={page <= 1}
-                    onClick={() => setPage(page - 1)}
-                  >
-                    <ChevronLeft className="size-3.5" />
-                    Previous
+                <nav className="flex items-center justify-center gap-3 border-t border-border-subtle pt-5" aria-label="Question pagination">
+                  <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+                    <ChevronLeft className="size-3.5" /> Previous
                   </Button>
-                  <span className="text-xs text-muted-foreground">
-                    Page {page} of {totalPages}
-                  </span>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    disabled={page >= totalPages}
-                    onClick={() => setPage(page + 1)}
-                  >
-                    Next
-                    <ChevronRight className="size-3.5" />
+                  <span className="text-xs font-medium tabular-nums text-muted-foreground">{page} / {totalPages}</span>
+                  <Button variant="secondary" size="sm" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
+                    Next <ChevronRight className="size-3.5" />
                   </Button>
-                </div>
+                </nav>
               )}
             </>
           )}

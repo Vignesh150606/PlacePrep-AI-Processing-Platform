@@ -268,7 +268,7 @@ export function AdminAlumniPage() {
     <div className="flex flex-col gap-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">Alumni Verification</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Alumni Verification</h1>
           <p className="text-sm text-muted-foreground">
             Review alumni requests, manage verified profiles, and track contribution activity.
           </p>

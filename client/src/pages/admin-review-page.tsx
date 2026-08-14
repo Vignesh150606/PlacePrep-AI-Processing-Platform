@@ -461,7 +461,7 @@ export function AdminReviewPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Manage Questions</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Manage Questions</h1>
         <p className="text-sm text-muted-foreground">
           {isLoading ? "Loading…" : `${total} question${total === 1 ? "" : "s"} — ${tab.label.toLowerCase()}.`}
         </p>

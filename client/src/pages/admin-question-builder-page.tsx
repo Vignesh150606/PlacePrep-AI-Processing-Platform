@@ -81,7 +81,7 @@ export function AdminQuestionBuilderPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Question Builder</h1>
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Question Builder</h1>
         <p className="text-sm text-muted-foreground">
           Manually add a question to the bank. Published questions appear immediately in the Question Bank, Quiz
           Engine, and Company Hub, exactly like an AI-extracted one.

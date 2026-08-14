@@ -246,15 +246,16 @@ export function QuizPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Quiz</h1>
-        <p className="text-sm text-muted-foreground">
-          Generate a practice quiz from the question bank.
+      <header className="border-b border-border-subtle pb-6">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Focused practice</p>
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Quiz</h1>
+        <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+          Set a focused practice session from the question bank, then review every answer when you finish.
         </p>
-      </div>
+      </header>
 
       {stage.step === "config" && !resumeDismissed && !inProgressLoading && inProgress && (
-        <Card className="border-warning-500/40 bg-warning-500/5">
+        <Card className="border-warning-500/35 bg-warning-500/[0.045]">
           <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
             <div className="flex items-center gap-3">
               <History className="size-5 shrink-0 text-warning-500" />
@@ -292,10 +293,10 @@ export function QuizPage() {
             ) : isError ? (
               <ErrorState description="We couldn't load the question bank." onRetry={() => refetch()} />
             ) : (
-              <Skeleton className="h-72 w-full rounded-xl" />
+              <Skeleton className="h-72 w-full rounded-[0.75rem]" />
             )
           ) : isDailyChallenge && !inProgress && !dailyChallengeFailed ? (
-            <Skeleton className="h-72 w-full rounded-xl" />
+            <Skeleton className="h-72 w-full rounded-[0.75rem]" />
           ) : allQuestions.length === 0 ? (
             <EmptyState
               icon={Sparkles}

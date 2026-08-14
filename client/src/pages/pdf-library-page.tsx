@@ -68,9 +68,11 @@ function StatusPill({ status }: { status: PdfProcessingStatus }) {
   // crashing the page turns a hard error into a cosmetic one.
   const config = STATUS_CONFIG[status] ?? { icon: FileText, className: "text-muted-foreground", label: status };
   const Icon = config.icon;
+  const iconClassName = cn("size-3.5", status === "processing" && "animate-spin");
+  const pillClassName = config.className.replace(" animate-spin", "");
   return (
-    <span className={cn("inline-flex items-center gap-1 text-xs font-medium", config.className)}>
-      <Icon className="size-3.5" />
+    <span className={cn("inline-flex items-center gap-1 text-xs font-medium", pillClassName)}>
+      <Icon className={iconClassName} />
       <span>{config.label}</span>
     </span>
   );
@@ -148,8 +150,8 @@ function UploadDropzone() {
   return (
     <Card
       className={cn(
-        "relative overflow-hidden border-dashed transition-colors",
-        isDragging ? "border-accent-600 bg-accent-600/5" : "border-border",
+        "relative overflow-hidden border-dashed bg-surface-raised transition-[border-color,background-color,box-shadow]",
+        isDragging ? "border-accent-600 bg-accent-600/5 shadow-md" : "border-border-subtle",
       )}
       onDragEnter={(e) => {
         e.preventDefault();
@@ -172,10 +174,10 @@ function UploadDropzone() {
         handleFile(e.dataTransfer.files?.[0]);
       }}
     >
-      <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+      <CardContent className="flex flex-col items-center gap-4 px-5 py-12 text-center sm:px-8">
         <motion.div
           className={cn(
-            "flex size-12 items-center justify-center rounded-full",
+            "flex size-12 items-center justify-center rounded-[0.75rem]",
             state === "success"
               ? "bg-correct-500/10 text-correct-600 dark:text-correct-500"
               : "bg-accent-600/10 text-accent-600",
@@ -193,14 +195,14 @@ function UploadDropzone() {
         </motion.div>
 
         <div>
-          <p className="text-sm font-medium text-foreground">
+          <p className="text-base font-semibold tracking-[-0.02em] text-foreground">
             {state === "uploading"
               ? `Uploading ${fileName ?? "file"}…`
               : state === "success"
                 ? "Uploaded — waiting for approval"
                 : "Drop a PDF or photo here, or click to browse"}
           </p>
-          <p className="text-xs text-muted-foreground">
+          <p className="max-w-2xl text-xs leading-5 text-muted-foreground">
             PDF, PNG, or JPEG — PDFs up to {formatBytes(PDF_UPLOAD_CONSTRAINTS.maxSizeBytes)}, photos up to{" "}
             {formatBytes(IMAGE_UPLOAD_CONSTRAINTS.maxSizeBytes)}. An admin reviews every upload before AI
             extraction runs — scanned pages and photos are OCR'd automatically once approved, and large PDFs
@@ -610,13 +612,14 @@ export function PdfLibraryPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">PDF Library</h1>
-        <p className="text-sm text-muted-foreground">
+      <header className="border-b border-border-subtle pb-6">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Source material</p>
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">PDF Library</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
           Upload placement question papers — an admin approves each one, then Gemini extracts, validates, and
           adds questions to the Question Bank automatically.
         </p>
-      </div>
+      </header>
 
       {isAdmin ? (
         <Tabs defaultValue="pending-approval">

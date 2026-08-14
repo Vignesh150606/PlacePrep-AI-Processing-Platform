@@ -1,4 +1,6 @@
-import { RotateCcw, CheckCircle2, XCircle, MinusCircle, Clock, Target } from "lucide-react";
+import * as React from "react";
+import { Link } from "@tanstack/react-router";
+import { RotateCcw, CheckCircle2, XCircle, MinusCircle, Clock, Target, ArrowRight } from "lucide-react";
 import type { Question, QuestionResponse } from "@placeprep/shared";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -21,91 +23,85 @@ export function QuizResult({ questions, responses, timeTakenSeconds, onRetry }: 
   const score = accuracy;
 
   return (
-    <div className="flex flex-col gap-5">
-      <Card className="animate-fade-up">
-        <CardContent className="flex flex-col items-center gap-2 p-8 text-center">
-          <p className="text-sm font-medium text-muted-foreground">Your score</p>
-          <p className="text-4xl font-semibold tabular-nums text-foreground">{formatPercent(score)}</p>
-          <p className="text-sm text-muted-foreground">
-            {correctCount} of {responses.length} correct
-          </p>
-
-          <div className="mt-4 grid w-full max-w-md grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="flex flex-col items-center gap-1 rounded-lg bg-surface p-3">
-              <Target className="size-4 text-accent-600" />
-              <p className="text-sm font-semibold tabular-nums text-foreground">{formatPercent(accuracy)}</p>
-              <p className="text-[11px] text-muted-foreground">Accuracy</p>
+    <div className="flex flex-col gap-6">
+      <Card className="animate-fade-up overflow-hidden">
+        <CardContent className="p-6 sm:p-8">
+          <div className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Quiz complete</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-foreground">A useful session in the bank.</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Review the details below, then choose the next area you want to strengthen.</p>
             </div>
-            <div className="flex flex-col items-center gap-1 rounded-lg bg-surface p-3">
-              <Clock className="size-4 text-muted-foreground" />
-              <p className="text-sm font-semibold tabular-nums text-foreground">{formatDuration(timeTakenSeconds)}</p>
-              <p className="text-[11px] text-muted-foreground">Time taken</p>
-            </div>
-            <div className="flex flex-col items-center gap-1 rounded-lg bg-surface p-3">
-              <XCircle className="size-4 text-incorrect-500" />
-              <p className="text-sm font-semibold tabular-nums text-foreground">{wrongCount}</p>
-              <p className="text-[11px] text-muted-foreground">Wrong</p>
-            </div>
-            <div className="flex flex-col items-center gap-1 rounded-lg bg-surface p-3">
-              <MinusCircle className="size-4 text-warning-500" />
-              <p className="text-sm font-semibold tabular-nums text-foreground">{skippedCount}</p>
-              <p className="text-[11px] text-muted-foreground">Skipped</p>
+            <div className="flex shrink-0 items-center gap-4 rounded-[0.75rem] border border-accent-200/70 bg-accent-50/60 px-5 py-4 dark:border-accent-400/20 dark:bg-accent-600/10">
+              <div>
+                <p className="text-xs font-medium text-muted-foreground">Your score</p>
+                <p className="mt-1 text-4xl font-semibold tracking-[-0.06em] tabular-nums text-foreground">{formatPercent(score)}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{correctCount} of {responses.length} correct</p>
+              </div>
+              <div className="h-16 w-1 overflow-hidden rounded-full bg-accent-200/60 dark:bg-accent-400/20">
+                <div className="w-full rounded-full bg-accent-600 dark:bg-accent-400" style={{ height: `${Math.max(4, score)}%` }} />
+              </div>
             </div>
           </div>
 
-          <Button onClick={onRetry} variant="secondary" size="sm" className="mt-3">
-            <RotateCcw className="size-3.5" />
-            Try another quiz
-          </Button>
+          <div className="mt-7 grid grid-cols-2 gap-2 border-t border-border-subtle pt-5 sm:grid-cols-4 sm:gap-3">
+            <ResultMetric icon={<Target className="size-4 text-accent-600 dark:text-accent-400" />} value={formatPercent(accuracy)} label="Accuracy" />
+            <ResultMetric icon={<Clock className="size-4 text-muted-foreground" />} value={formatDuration(timeTakenSeconds)} label="Time taken" />
+            <ResultMetric icon={<XCircle className="size-4 text-incorrect-500" />} value={wrongCount} label="Wrong" />
+            <ResultMetric icon={<MinusCircle className="size-4 text-warning-500" />} value={skippedCount} label="Skipped" />
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Button onClick={onRetry} variant="secondary" size="sm">
+              <RotateCcw className="size-3.5" /> Try another quiz
+            </Button>
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/questions">Practice from the bank <ArrowRight className="size-3.5" /></Link>
+            </Button>
+          </div>
         </CardContent>
       </Card>
 
       <div className="flex flex-col gap-3">
-        {responses.map((result) => {
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Review</p>
+          <h3 className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">Question-by-question breakdown</h3>
+        </div>
+        {responses.map((result, index) => {
           const question = questions.find((q) => q.id === result.questionId);
           if (!question) return null;
           const selectedOption = question.options.find((o) => o.id === result.selectedOptionIds[0]);
           const correctOption = question.options.find((o) => o.isCorrect);
 
           return (
-            <Card key={result.questionId} className="p-4">
-              <div className="flex items-start gap-3">
-                {result.wasSkipped ? (
-                  <MinusCircle className="mt-0.5 size-5 shrink-0 text-warning-500" />
-                ) : result.isCorrect ? (
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-correct-600 dark:text-correct-500" />
-                ) : (
-                  <XCircle className="mt-0.5 size-5 shrink-0 text-incorrect-600 dark:text-incorrect-500" />
-                )}
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-foreground">{question.text}</p>
-                  <p
-                    className={cn(
-                      "mt-1 text-sm",
-                      result.wasSkipped
-                        ? "text-warning-500"
-                        : result.isCorrect
-                          ? "text-correct-600 dark:text-correct-500"
-                          : "text-incorrect-600 dark:text-incorrect-500",
-                    )}
-                  >
+            <Card key={result.questionId} className="overflow-hidden">
+              <div className="flex items-start gap-3 px-5 py-4">
+                {result.wasSkipped ? <MinusCircle className="mt-0.5 size-5 shrink-0 text-warning-500" /> : result.isCorrect ? <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-correct-600 dark:text-correct-500" /> : <XCircle className="mt-0.5 size-5 shrink-0 text-incorrect-600 dark:text-incorrect-500" />}
+                <div className="min-w-0 flex-1">
+                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Question {index + 1}</p>
+                  <p className="text-sm font-medium leading-6 text-foreground">{question.text}</p>
+                  <p className={cn("mt-3 text-sm leading-5", result.wasSkipped ? "text-warning-600 dark:text-warning-500" : result.isCorrect ? "text-correct-600 dark:text-correct-500" : "text-incorrect-600 dark:text-incorrect-500")}>
                     Your answer: {result.wasSkipped ? "Skipped" : (selectedOption?.text ?? "—")}
                   </p>
-                  {!result.isCorrect && (
-                    <p className="text-sm text-correct-600 dark:text-correct-500">
-                      Correct answer: {correctOption?.text}
-                    </p>
-                  )}
-                  <ExplanationSection
-                    correctExplanation={question.correctExplanation}
-                    solutionSteps={question.solutionSteps}
-                    className="mt-2"
-                  />
+                  {!result.isCorrect && <p className="mt-1 text-sm leading-5 text-correct-600 dark:text-correct-500">Correct answer: {correctOption?.text ?? "—"}</p>}
+                  <ExplanationSection correctExplanation={question.correctExplanation} solutionSteps={question.solutionSteps} className="mt-3" />
                 </div>
               </div>
             </Card>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+function ResultMetric({ icon, value, label }: { icon: React.ReactNode; value: React.ReactNode; label: string }) {
+  return (
+    <div className="flex items-center gap-2.5 rounded-[0.625rem] bg-surface px-3 py-2.5">
+      {icon}
+      <div className="min-w-0">
+        <p className="truncate text-sm font-semibold tabular-nums text-foreground">{value}</p>
+        <p className="text-[11px] text-muted-foreground">{label}</p>
       </div>
     </div>
   );

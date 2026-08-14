@@ -58,13 +58,14 @@ export function SettingsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Settings</h1>
-        <p className="text-sm text-muted-foreground">Manage your account, notifications, and preferences.</p>
-      </div>
+      <header className="border-b border-border-subtle pb-6">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Account controls</p>
+        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Settings</h1>
+        <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Manage your account, notifications, accessibility, and privacy preferences.</p>
+      </header>
 
       <Tabs defaultValue="account">
-        <TabsList className="flex-wrap">
+        <TabsList className="w-full justify-start overflow-x-auto">
           <TabsTrigger value="account">Account</TabsTrigger>
           <TabsTrigger value="security">Security</TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
@@ -387,7 +388,7 @@ function ConnectedAccountsCard() {
         {isLoading ? (
           <Skeleton className="h-10 w-full rounded-lg" />
         ) : (
-          <div className="flex items-center justify-between rounded-lg border border-border-subtle px-3 py-2.5">
+          <div className="flex items-center justify-between rounded-[0.625rem] border border-border-subtle px-3 py-3">
             <div className="flex items-center gap-2 text-sm text-foreground">
               <span className="font-medium">Google</span>
               {hasGoogle && <Badge variant="correct">Connected</Badge>}
@@ -489,7 +490,7 @@ function AppearanceTab() {
           <CardDescription>Applies immediately across the app on this device.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="inline-flex gap-1 rounded-lg border border-border bg-surface p-1">
+          <div className="inline-flex gap-1 rounded-[0.625rem] border border-border bg-surface p-1">
             {(
               [
                 { value: "light" as const, label: "Light", icon: Sun },
@@ -502,7 +503,7 @@ function AppearanceTab() {
                 type="button"
                 onClick={() => setTheme(value)}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+                  "flex items-center gap-1.5 rounded-[0.5rem] px-3 py-1.5 text-sm font-medium transition-colors",
                   theme === value
                     ? "bg-surface-raised text-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
@@ -529,14 +530,14 @@ function AppearanceTab() {
               <p className="text-sm font-medium text-foreground">Font size</p>
               <p className="text-sm text-muted-foreground">Scales all text across the app.</p>
             </div>
-            <div className="inline-flex gap-1 rounded-lg border border-border bg-surface p-1">
+            <div className="inline-flex gap-1 rounded-[0.625rem] border border-border bg-surface p-1">
               {(["sm", "md", "lg"] as const).map((size) => (
                 <button
                   key={size}
                   type="button"
                   onClick={() => setFontSize(size)}
                   className={cn(
-                    "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+                    "rounded-[0.5rem] px-3 py-1.5 text-sm font-medium transition-colors",
                     fontSize === size
                       ? "bg-surface-raised text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground",
@@ -792,8 +793,8 @@ function SettingRow({
 function SettingsCardSkeleton() {
   return (
     <div className="flex flex-col gap-4">
-      <Skeleton className="h-48 w-full rounded-xl" />
-      <Skeleton className="h-24 w-full rounded-xl" />
+      <Skeleton className="h-48 w-full rounded-[0.75rem]" />
+      <Skeleton className="h-24 w-full rounded-[0.75rem]" />
     </div>
   );
 }
