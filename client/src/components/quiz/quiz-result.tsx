@@ -1,9 +1,10 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { RotateCcw, CheckCircle2, XCircle, MinusCircle, Clock, Target, ArrowRight } from "lucide-react";
+import { RotateCcw, CheckCircle2, XCircle, MinusCircle, Clock, Target, ArrowRight, NotebookPen } from "lucide-react";
 import type { Question, QuestionResponse } from "@placeprep/shared";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { ExplanationSection } from "@/components/questions/explanation-section";
 import { formatDuration, formatPercent } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -75,22 +76,72 @@ export function QuizResult({ questions, responses, timeTakenSeconds, onRetry }: 
 
           return (
             <Card key={result.questionId} className="overflow-hidden">
-              <div className="flex items-start gap-3 px-5 py-4">
-                {result.wasSkipped ? <MinusCircle className="mt-0.5 size-5 shrink-0 text-warning-500" /> : result.isCorrect ? <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-correct-600 dark:text-correct-500" /> : <XCircle className="mt-0.5 size-5 shrink-0 text-incorrect-600 dark:text-incorrect-500" />}
-                <div className="min-w-0 flex-1">
-                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Question {index + 1}</p>
-                  <p className="text-sm font-medium leading-6 text-foreground">{question.text}</p>
-                  <p className={cn("mt-3 text-sm leading-5", result.wasSkipped ? "text-warning-600 dark:text-warning-500" : result.isCorrect ? "text-correct-600 dark:text-correct-500" : "text-incorrect-600 dark:text-incorrect-500")}>
-                    Your answer: {result.wasSkipped ? "Skipped" : (selectedOption?.text ?? "—")}
-                  </p>
-                  {!result.isCorrect && <p className="mt-1 text-sm leading-5 text-correct-600 dark:text-correct-500">Correct answer: {correctOption?.text ?? "—"}</p>}
-                  <ExplanationSection correctExplanation={question.correctExplanation} solutionSteps={question.solutionSteps} className="mt-3" />
+              <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-5 py-3.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Question {index + 1}</span>
+                  <Badge variant={result.wasSkipped ? "warning" : result.isCorrect ? "correct" : "incorrect"}>
+                    {result.wasSkipped ? "Skipped" : result.isCorrect ? "Correct" : "Incorrect"}
+                  </Badge>
                 </div>
+                {!result.wasSkipped && !result.isCorrect && (
+                  <span className="hidden shrink-0 items-center gap-1.5 text-xs font-medium text-muted-foreground sm:flex">
+                    <NotebookPen className="size-3.5" />
+                    Saved to notebook
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-col gap-4 p-5">
+                <p className="text-sm font-medium leading-6 text-foreground">{question.text}</p>
+                <div className="flex flex-col gap-2">
+                  {result.wasSkipped ? (
+                    <p className="text-sm text-warning-600 dark:text-warning-500">You skipped this question.</p>
+                  ) : (
+                    !result.isCorrect && (
+                      <AnswerRow tone="incorrect" text={selectedOption?.text ?? "—"} label="Your answer" />
+                    )
+                  )}
+                  {correctOption && (
+                    <AnswerRow
+                      tone="correct"
+                      text={correctOption.text}
+                      label={result.isCorrect ? "Your answer · correct" : "Correct answer"}
+                    />
+                  )}
+                </div>
+                <ExplanationSection correctExplanation={question.correctExplanation} solutionSteps={question.solutionSteps} defaultOpen />
               </div>
             </Card>
           );
         })}
       </div>
+    </div>
+  );
+}
+
+function AnswerRow({ tone, text, label }: { tone: "correct" | "incorrect"; text: string; label: string }) {
+  const isCorrect = tone === "correct";
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-3 rounded-[0.625rem] border px-4 py-3",
+        isCorrect
+          ? "border-correct-500/45 bg-correct-500/10"
+          : "border-incorrect-500/45 bg-incorrect-500/10",
+      )}
+    >
+      <span
+        className={cn(
+          "flex size-[1.625rem] shrink-0 items-center justify-center rounded-[0.5rem] text-white",
+          isCorrect ? "bg-correct-600" : "bg-incorrect-600",
+        )}
+      >
+        {isCorrect ? <CheckCircle2 className="size-4" /> : <XCircle className="size-4" />}
+      </span>
+      <span className={cn("text-sm font-semibold", isCorrect ? "text-correct-600 dark:text-correct-500" : "text-incorrect-600 dark:text-incorrect-500")}>
+        {text}
+      </span>
+      <span className="flex-1" />
+      <Badge variant={tone} className="shrink-0">{label}</Badge>
     </div>
   );
 }

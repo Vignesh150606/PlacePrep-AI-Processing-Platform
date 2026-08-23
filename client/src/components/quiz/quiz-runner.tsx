@@ -32,13 +32,17 @@ interface QuizRunnerProps {
   onComplete: (responses: QuestionResponse[], timeTakenSeconds: number) => void;
 }
 
+// Pre-submission palette state deliberately never borrows correct/incorrect
+// (green/red) — those colors are reserved for graded answers elsewhere in
+// this app (QuizResult, ExplanationSection); reusing them here for
+// "answered" vs. "unanswered" would misrepresent an ungraded choice as
+// right or wrong before the quiz is even submitted. Answered uses the
+// accent scale, marked-for-review uses warning, everything else is neutral.
 function paletteClasses(state: PerQuestionState | undefined, isCurrent: boolean) {
-  if (isCurrent) return "border-accent-600 bg-accent-600/[0.04] ring-2 ring-accent-600/25 text-foreground";
-  if (!state || !state.visited) return "border-border-subtle text-muted-foreground hover:bg-surface";
-  if (state.markedForReview && state.selectedOptionId) return "border-accent-400 bg-accent-400/15 text-accent-700 dark:text-accent-400";
-  if (state.markedForReview) return "border-warning-500 bg-warning-500/10 text-warning-500";
-  if (state.selectedOptionId) return "border-correct-500/50 bg-correct-500/10 text-correct-700 dark:text-correct-500";
-  return "border-incorrect-500/40 bg-incorrect-500/5 text-incorrect-600 dark:text-incorrect-500";
+  if (isCurrent) return "border-[1.5px] border-accent-500 bg-accent-50 text-accent-800 dark:bg-accent-600/15 dark:text-accent-400";
+  if (state?.markedForReview) return "border-warning-500/35 bg-warning-500/[0.14] text-warning-600 dark:text-warning-500";
+  if (state?.selectedOptionId) return "border-transparent bg-accent-600 text-white dark:bg-accent-500";
+  return "border-border-subtle text-muted-foreground hover:bg-surface";
 }
 
 interface QuestionPaletteContentProps {
@@ -84,10 +88,10 @@ function QuestionPaletteContent({
           </button>
         ))}
       </div>
-      <div className="flex flex-col gap-1 border-t border-border-subtle pt-3 text-xs text-muted-foreground">
-        <p>{answeredCount} answered</p>
-        <p>{questions.length - answeredCount} unanswered</p>
-        <p>{markedCount} marked for review</p>
+      <div className="flex flex-col gap-1.5 border-t border-border-subtle pt-3 text-[11px] text-muted-foreground">
+        <span className="flex items-center gap-2"><span className="size-3 rounded-[0.25rem] bg-accent-600 dark:bg-accent-500" />Answered ({answeredCount})</span>
+        <span className="flex items-center gap-2"><span className="size-3 rounded-[0.25rem] bg-warning-500/[0.14] ring-1 ring-warning-500/35" />Marked for review ({markedCount})</span>
+        <span className="flex items-center gap-2"><span className="size-3 rounded-[0.25rem] bg-surface ring-1 ring-border" />Not answered ({questions.length - answeredCount})</span>
       </div>
       <Button size="sm" variant="destructive" onClick={onSubmit} className="mt-1">
         Submit quiz
