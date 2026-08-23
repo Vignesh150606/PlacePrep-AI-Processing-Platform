@@ -31,3 +31,6 @@ venv/
 # Misc
 *.tsbuildinfo
 coverage/
+
+# Local agent memory -- not shared
+CLAUDE.md
