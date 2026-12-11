@@ -5,6 +5,7 @@ import "@fontsource/geist/500.css";
 import "@fontsource/geist/600.css";
 import "@fontsource/geist/700.css";
 import "@fontsource-variable/geist-mono/index.css";
+import "@fontsource-variable/bricolage-grotesque/index.css";
 import "./index.css";
 import { ThemeProvider } from "./providers/theme-provider";
 import { AccessibilityProvider } from "./providers/accessibility-provider";

@@ -64,7 +64,7 @@ export function SubmitQuestionPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="border-b border-border-subtle pb-6">
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Contribute to the bank</p>
+        <p className="mb-2 text-[10px] font-semibold text-accent-600 dark:text-accent-400">Contribute to the bank</p>
         <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Submit a Question</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
           Know a good placement question? Add it here -- an admin reviews every submission before it joins the

@@ -40,8 +40,8 @@ export default defineConfig({
         short_name: "PlacePrep",
         description:
           "AI-assisted placement preparation: question bank, quizzes, company intelligence, interview experiences, and community, in one place.",
-        theme_color: "#6e56cf",
-        background_color: "#0f0f14",
+        theme_color: "#2437c4",
+        background_color: "#f4f6f8",
         display: "standalone",
         orientation: "portrait-primary",
         start_url: "/",

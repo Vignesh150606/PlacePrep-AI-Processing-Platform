@@ -11,7 +11,7 @@ export function ComingSoonPage({ title }: ComingSoonPageProps) {
   return (
     <div className="flex flex-col gap-6">
       <header className="border-b border-border-subtle pb-6">
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">In progress</p>
+        <p className="mb-2 text-[10px] font-semibold text-muted-foreground">In progress</p>
         <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">{title}</h1>
       </header>
       <EmptyState

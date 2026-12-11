@@ -29,7 +29,7 @@ export function QuizResult({ questions, responses, timeTakenSeconds, onRetry }: 
         <CardContent className="p-6 sm:p-8">
           <div className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Quiz complete</p>
+              <p className="text-[10px] font-semibold text-accent-600 dark:text-accent-400">Quiz complete</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-foreground">A useful session in the bank.</h2>
               <p className="mt-2 text-sm text-muted-foreground">Review the details below, then choose the next area you want to strengthen.</p>
             </div>
@@ -65,7 +65,7 @@ export function QuizResult({ questions, responses, timeTakenSeconds, onRetry }: 
 
       <div className="flex flex-col gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Review</p>
+          <p className="text-[10px] font-semibold text-muted-foreground">Review</p>
           <h3 className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">Question-by-question breakdown</h3>
         </div>
         {responses.map((result, index) => {
@@ -78,7 +78,7 @@ export function QuizResult({ questions, responses, timeTakenSeconds, onRetry }: 
             <Card key={result.questionId} className="overflow-hidden">
               <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Question {index + 1}</span>
+                  <span className="text-[10px] font-semibold text-muted-foreground">Question {index + 1}</span>
                   <Badge variant={result.wasSkipped ? "warning" : result.isCorrect ? "correct" : "incorrect"}>
                     {result.wasSkipped ? "Skipped" : result.isCorrect ? "Correct" : "Incorrect"}
                   </Badge>

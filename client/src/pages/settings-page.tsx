@@ -59,7 +59,7 @@ export function SettingsPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="border-b border-border-subtle pb-6">
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Account controls</p>
+        <p className="mb-2 text-[10px] font-semibold text-accent-600 dark:text-accent-400">Account controls</p>
         <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Settings</h1>
         <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Manage your account, notifications, accessibility, and privacy preferences.</p>
       </header>

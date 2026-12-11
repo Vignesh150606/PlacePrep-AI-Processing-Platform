@@ -13,17 +13,15 @@ export function ContinuePracticeCard() {
   if (inProgress) {
     return (
       <Card className="group relative overflow-hidden border-warning-500/25">
-        <div className="absolute inset-y-0 left-0 w-1 bg-warning-500" aria-hidden="true" />
-        <CardContent className="flex min-h-44 flex-col justify-between gap-6 p-5 pl-6 sm:p-6 sm:pl-7">
+        <CardContent className="flex min-h-44 flex-col justify-between gap-6 p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-warning-600 dark:text-warning-500">Pick up where you left off</p>
-              <p className="mt-2 text-base font-semibold tracking-[-0.02em] text-foreground">Resume your quiz</p>
+              <p className="font-display text-2xl font-extrabold text-foreground">Resume your quiz</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {inProgress.questionIds.length} question{inProgress.questionIds.length === 1 ? "" : "s"} left in progress
               </p>
             </div>
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-[0.625rem] bg-warning-500/12 text-warning-600 dark:text-warning-500">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-warning-500/12 text-warning-600 dark:text-warning-500">
               <History className="size-[1.125rem]" />
             </div>
           </div>
@@ -40,12 +38,10 @@ export function ContinuePracticeCard() {
 
   return (
     <Card className="group relative overflow-hidden border-accent-200/70 dark:border-accent-400/20">
-      <div className="absolute inset-y-0 left-0 w-1 bg-accent-600 dark:bg-accent-400" aria-hidden="true" />
-      <CardContent className="flex min-h-44 flex-col justify-between gap-6 p-5 pl-6 sm:p-6 sm:pl-7">
+      <CardContent className="flex min-h-44 flex-col justify-between gap-6 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Build your edge</p>
-            <p className="mt-2 text-base font-semibold tracking-[-0.02em] text-foreground">
+            <p className="font-display text-2xl font-extrabold text-foreground">
               {count > 0 ? "Start a practice quiz" : "Upload a PDF to get started"}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -54,7 +50,7 @@ export function ContinuePracticeCard() {
                 : "Extracted questions will appear here"}
             </p>
           </div>
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-[0.625rem] bg-accent-600/10 text-accent-600 dark:bg-accent-400/10 dark:text-accent-400">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-600/10 text-accent-600 dark:bg-accent-400/10 dark:text-accent-400">
             <Sparkles className="size-[1.125rem]" />
           </div>
         </div>

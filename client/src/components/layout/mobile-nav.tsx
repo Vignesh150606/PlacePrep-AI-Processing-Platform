@@ -56,7 +56,7 @@ export function MobileNav() {
                 <Logo className="size-8" />
                 <div>
                   <p className="text-[0.9375rem] font-semibold tracking-[-0.02em] text-foreground">PlacePrep</p>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Your prep space</p>
+                  <p className="text-[10px] font-semibold text-muted-foreground">Your prep space</p>
                 </div>
               </div>
               <Button
@@ -71,7 +71,7 @@ export function MobileNav() {
             <nav className="flex-1 overflow-y-auto px-3 py-5" aria-label="Mobile navigation">
               {visibleSections.map((section) => (
                 <div key={section.label} className="mb-6 last:mb-0">
-                  <p className="mb-2 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground/80">
+                  <p className="mb-2 px-2.5 text-[10px] font-semibold text-muted-foreground/80">
                     {section.label}
                   </p>
                   <ul className="flex flex-col gap-0.5">

@@ -14,35 +14,46 @@ export function DailyChallengeCard() {
   }
 
   const completedToday = challenge?.completed ?? false;
+  const total = challenge?.questionIds.length ?? 5;
 
   return (
-    <Card className="group relative overflow-hidden border-warning-500/20">
-      <div className="absolute inset-y-0 left-0 w-1 bg-warning-500" aria-hidden="true" />
-      <CardContent className="flex min-h-44 flex-col justify-between gap-6 p-5 pl-6 sm:p-6 sm:pl-7">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-warning-600 dark:text-warning-500">Daily challenge</p>
-            <p className="mt-2 text-base font-semibold tracking-[-0.02em] text-foreground">
-              {completedToday ? "Today's challenge complete" : `${challenge?.questionIds.length ?? 5} questions today`}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {streak && streak.currentStreak > 0
-                ? `${streak.currentStreak} day streak${completedToday ? " — nice work" : ", keep it going"}`
-                : challenge && challenge.weakTopicQuestionCount > 0
-                  ? `${challenge.weakTopicQuestionCount} from your weaker topics`
-                  : "A quick daily mix from the question bank"}
-            </p>
-          </div>
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-[0.625rem] bg-warning-500/12 text-warning-600 dark:text-warning-500">
-            {completedToday ? <CheckCircle2 className="size-[1.125rem]" /> : <Flame className="size-[1.125rem]" />}
-          </div>
+    <Card className="group border-2 border-foreground">
+      <CardContent className="flex min-h-44 flex-col justify-between gap-5 p-0 sm:p-0">
+        <div className="flex items-center justify-between gap-4 border-b-2 border-foreground bg-marker px-5 py-2.5 text-[#0f1530]">
+          <p className="font-display text-lg font-extrabold">Daily challenge</p>
+          {completedToday ? <CheckCircle2 className="size-5" /> : <Flame className="size-5" />}
         </div>
-        <Button asChild size="sm" variant={completedToday ? "secondary" : "primary"} className="w-fit">
-          <Link to="/quiz" search={{ mode: "daily-challenge" }}>
-            {completedToday ? "Practice again" : "Start challenge"}
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </Button>
+        <div className="px-5">
+          <p className="text-base font-semibold text-foreground">
+            {completedToday ? "Today's challenge complete" : `${total} questions today`}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {streak && streak.currentStreak > 0
+              ? `${streak.currentStreak} day streak${completedToday ? " — nice work" : ", keep it going"}`
+              : challenge && challenge.weakTopicQuestionCount > 0
+                ? `${challenge.weakTopicQuestionCount} from your weaker topics`
+                : "A quick daily mix from the question bank"}
+          </p>
+          {/* One answer-sheet bubble per question, filled in once today's set is done. */}
+          <ul className="mt-3 flex flex-wrap gap-2" aria-hidden="true">
+            {Array.from({ length: total }, (_, i) => (
+              <li
+                key={i}
+                className={`flex size-8 items-center justify-center rounded-full border-2 border-foreground font-mono text-xs ${completedToday ? "bg-foreground text-background" : "text-foreground"}`}
+              >
+                {i + 1}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="px-5 pb-5">
+          <Button asChild size="sm" variant={completedToday ? "secondary" : "primary"} className="w-fit">
+            <Link to="/quiz" search={{ mode: "daily-challenge" }}>
+              {completedToday ? "Practice again" : "Start challenge"}
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </Button>
+        </div>
       </CardContent>
     </Card>
   );

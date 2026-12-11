@@ -92,7 +92,7 @@ export function NotificationsPage() {
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-6">
         <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Your updates</p>
+          <p className="mb-2 text-[10px] font-semibold text-accent-600 dark:text-accent-400">Your updates</p>
           <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">Notifications</h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {isLoading
@@ -149,7 +149,7 @@ export function NotificationsPage() {
         <div className="flex flex-col gap-5">
           {groups.map((group) => (
             <div key={group.label} className="flex flex-col gap-2">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{group.label}</span>
+              <span className="text-[10px] font-semibold text-muted-foreground">{group.label}</span>
               <Card className="overflow-hidden p-0">
                 <ul>
                   {group.items.map((notification, index) => {

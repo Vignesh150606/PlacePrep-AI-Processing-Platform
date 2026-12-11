@@ -287,7 +287,7 @@ export function QuizRunner({ questions, timeLimitMinutes, startedAt, onComplete 
         <CardContent className="flex flex-col gap-6 p-5 sm:p-7">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Question {currentIndex + 1} of {questions.length}</p>
+              <p className="text-[10px] font-semibold text-accent-600 dark:text-accent-400">Question {currentIndex + 1} of {questions.length}</p>
               <p className="mt-1 text-xs text-muted-foreground">Choose the best answer, or skip and return later.</p>
             </div>
             {remainingSeconds !== null && (

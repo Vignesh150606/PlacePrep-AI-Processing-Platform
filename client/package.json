@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.2.8",
     "@fontsource/geist": "^5.2.9",
     "@hookform/resolvers": "^3.9.1",

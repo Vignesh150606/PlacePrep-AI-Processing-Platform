@@ -4,23 +4,23 @@
 /*
  * PlacePrep design system.
  *
- * Direction: quiet signal — a focused, editorial interface for deliberate
- * placement preparation. Surfaces stay calm and structured; violet is reserved
- * for primary action and orientation, while answer-state colors are owned by
- * the assessment domain.
+ * Direction: the answer sheet. Exam paper, ruled boxes and bubbles to fill.
+ * Ballpoint blue carries actions and links, highlighter marks the one thing to
+ * do now, and answer-state colors are owned by the assessment domain.
  */
 @theme {
   --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
 
-  --color-accent-50: #f4f1ff;
-  --color-accent-200: #d4c9fb;
-  --color-accent-400: #9c85f0;
-  --color-accent-500: #7c5cf0;
-  --color-accent-600: #6e56cf;
-  --color-accent-700: #5a45ab;
-  --color-accent-800: #49378f;
+  --color-accent-50: #eef1ff;
+  --color-accent-200: #c3ccfa;
+  --color-accent-400: #8c9cf5;
+  --color-accent-500: #4357e0;
+  --color-accent-600: #2437c4;
+  --color-accent-700: #1b2a9b;
+  --color-accent-800: #152076;
+  --color-marker: #d7f25a;
 
   --color-correct-500: #2dd4a7;
   --color-correct-600: #1bab85;
@@ -30,10 +30,10 @@
   --color-warning-600: #bd781f;
   --color-info-500: #5fa8f5;
 
-  --shadow-soft: 0 1px 2px rgb(15 17 30 / 0.04), 0 8px 24px rgb(15 17 30 / 0.04);
+  --shadow-soft: 0 0 0 0 transparent;
   --shadow-popover: 0 18px 48px rgb(15 17 30 / 0.14), 0 2px 8px rgb(15 17 30 / 0.08);
-  --radius-panel: 0.75rem;
-  --radius-control: 0.625rem;
+  --radius-panel: 0.25rem;
+  --radius-control: 0.25rem;
   --tracking-caps: 0.12em;
 
   --animate-fade-up: fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -112,33 +112,33 @@
 }
 
 :root {
-  --background: 240 20% 97.7%;
-  --foreground: 244 24% 11%;
-  --surface: 240 18% 94.8%;
+  --background: 210 25% 96.5%;
+  --foreground: 224 45% 11%;
+  --surface: 0 0% 100%;
   --surface-raised: 0 0% 100%;
-  --surface-sunken: 240 17% 92.8%;
-  --border: 240 12% 87%;
-  --border-subtle: 240 14% 92%;
-  --muted: 240 8% 55%;
-  --muted-foreground: 240 10% 41%;
-  --ring: 255 75% 64%;
-  --brand: 250 60% 56%;
+  --surface-sunken: 213 24% 93%;
+  --border: 219 20% 78%;
+  --border-subtle: 216 22% 87%;
+  --muted: 220 10% 50%;
+  --muted-foreground: 220 14% 36%;
+  --ring: 232 69% 45%;
+  --brand: 232 69% 45%;
   --brand-foreground: 0 0% 100%;
 }
 
 .dark {
-  --background: 244 23% 7%;
-  --foreground: 240 22% 94%;
-  --surface: 245 21% 10%;
-  --surface-raised: 244 19% 13%;
-  --surface-sunken: 244 22% 5.5%;
-  --border: 242 14% 20%;
-  --border-subtle: 242 16% 16%;
-  --muted: 240 8% 64%;
-  --muted-foreground: 240 8% 56%;
-  --ring: 255 80% 70%;
-  --brand: 254 78% 70%;
-  --brand-foreground: 244 23% 7%;
+  --background: 224 38% 8%;
+  --foreground: 214 30% 94%;
+  --surface: 224 34% 11%;
+  --surface-raised: 224 30% 13%;
+  --surface-sunken: 224 40% 6%;
+  --border: 222 20% 28%;
+  --border-subtle: 222 22% 20%;
+  --muted: 218 12% 62%;
+  --muted-foreground: 218 14% 66%;
+  --ring: 231 85% 75%;
+  --brand: 231 85% 75%;
+  --brand-foreground: 224 38% 8%;
 }
 
 @layer base {
@@ -169,7 +169,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.015em;
   }
 
   button,

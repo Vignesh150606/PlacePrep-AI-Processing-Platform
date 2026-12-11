@@ -358,7 +358,7 @@ export function CompanyDetailPage() {
               <Building2 className="size-7" />
             </div>
             <div>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-600 dark:text-accent-400">Company preparation hub</p>
+              <p className="mb-2 text-[10px] font-semibold text-accent-600 dark:text-accent-400">Company preparation hub</p>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">{company.name}</h1>
                 <Badge variant={TIER_VARIANT[company.tier] ?? "neutral"}>

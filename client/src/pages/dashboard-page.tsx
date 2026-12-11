@@ -43,16 +43,13 @@ export function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-5 border-b border-border-subtle pb-7 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-5 border-b-2 border-foreground pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-accent-600 dark:text-accent-400">
-            Placement preparation · Overview
-          </p>
-          <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground sm:text-3xl">
+          <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-5xl">
             Good to see you, {firstName}.
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-            Keep your preparation moving with a focused next step and a clear view of the work you have already put in.
+            Today's paper, what you got wrong, and how far you have come.
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
@@ -74,8 +71,7 @@ export function DashboardPage() {
       <section aria-labelledby="next-steps-heading" className="flex flex-col gap-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Recommended</p>
-            <h2 id="next-steps-heading" className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">
+            <h2 id="next-steps-heading" className="font-display text-xl font-bold text-foreground">
               Your next best steps
             </h2>
           </div>
@@ -93,7 +89,7 @@ export function DashboardPage() {
       {wrongAnswerCount > 0 && (
         <Link
           to="/wrong-answers"
-          className="group flex items-center justify-between gap-4 rounded-[0.75rem] border border-incorrect-500/25 bg-incorrect-500/[0.045] px-4 py-3.5 text-sm transition-colors hover:border-incorrect-500/40 hover:bg-incorrect-500/[0.08] sm:px-5"
+          className="group flex items-center justify-between gap-4 rounded-[0.25rem] border border-incorrect-500/40 bg-incorrect-500/[0.045] px-4 py-3.5 text-sm transition-colors hover:border-incorrect-500/40 hover:bg-incorrect-500/[0.08] sm:px-5"
         >
           <span className="flex items-center gap-2.5 text-incorrect-600 dark:text-incorrect-500">
             <XCircle className="size-4 shrink-0" />
@@ -112,8 +108,7 @@ export function DashboardPage() {
       <section aria-labelledby="overview-heading" className="flex flex-col gap-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">At a glance</p>
-            <h2 id="overview-heading" className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">
+            <h2 id="overview-heading" className="font-display text-xl font-bold text-foreground">
               Preparation overview
             </h2>
           </div>
@@ -133,8 +128,7 @@ export function DashboardPage() {
       <section aria-labelledby="progress-heading" className="flex flex-col gap-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Momentum</p>
-            <h2 id="progress-heading" className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">
+            <h2 id="progress-heading" className="font-display text-xl font-bold text-foreground">
               Practice over time
             </h2>
           </div>
@@ -149,8 +143,7 @@ export function DashboardPage() {
       <section aria-labelledby="activity-heading" className="flex flex-col gap-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Keep moving</p>
-            <h2 id="activity-heading" className="mt-1 text-lg font-semibold tracking-[-0.025em] text-foreground">
+            <h2 id="activity-heading" className="font-display text-xl font-bold text-foreground">
               Your preparation workspace
             </h2>
           </div>

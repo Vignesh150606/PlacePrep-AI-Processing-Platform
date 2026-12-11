@@ -39,11 +39,11 @@ export function LoginPage() {
             <Logo className="size-9" />
             <div>
               <p className="text-base font-semibold tracking-[-0.02em] text-foreground">PlacePrep</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Placement intelligence</p>
+              <p className="text-[10px] font-semibold text-muted-foreground">Placement intelligence</p>
             </div>
           </div>
           <div className="mt-12 max-w-sm lg:mt-0">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-accent-600 dark:text-accent-400">Your preparation workspace</p>
+            <p className="mb-3 text-[10px] font-semibold text-accent-600 dark:text-accent-400">Your preparation workspace</p>
             <h1 className="text-3xl font-semibold tracking-[-0.05em] text-foreground sm:text-4xl">Prepare with more signal and less noise.</h1>
             <p className="mt-4 text-sm leading-6 text-muted-foreground">Bring your question bank, quiz practice, company research, and placement material into one focused space.</p>
             <div className="mt-7 flex flex-col gap-3 text-sm text-muted-foreground">

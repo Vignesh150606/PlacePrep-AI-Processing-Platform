@@ -168,7 +168,7 @@ export function QuestionFilters({
 
       {activeFilterCount > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 border-t border-border-subtle pt-2.5">
-          <span className="mr-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Active filters</span>
+          <span className="mr-1 text-[10px] font-semibold text-muted-foreground">Active filters</span>
           {selectedDifficulties.map((difficulty) => <Badge key={difficulty} variant="neutral" className="capitalize">{difficulty}</Badge>)}
           {selectedSubjects.map((subject) => <Badge key={subject} variant="neutral">{subject}</Badge>)}
           {selectedTopics.map((topic) => <Badge key={topic} variant="accent">{topic}</Badge>)}
